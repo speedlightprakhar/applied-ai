@@ -1,0 +1,189 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "authentication": "n8nUserAuth",
+        "formTitle": "DATABASE",
+        "formDescription": "database of students.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "what is your name"
+            },
+            {
+              "fieldLabel": "mobile number",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "domain"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9e89bdbc-c153-40e5-8005-67655e056023",
+      "name": "On form submission",
+      "webhookId": "5199a16e-16bb-47be-b668-ea58678dbc5a"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1A0gEVYO7X9FADo13BC6ERBY7e7F6sGAqR4AKHxjHyiw",
+          "mode": "list",
+          "cachedResultName": "Student Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1A0gEVYO7X9FADo13BC6ERBY7e7F6sGAqR4AKHxjHyiw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1A0gEVYO7X9FADo13BC6ERBY7e7F6sGAqR4AKHxjHyiw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "what is your name": "={{ $json['what is your name'] }}",
+            "mobile number": "={{ $json['mobile number'] }}",
+            "email": "={{ $json.email }}",
+            "domain": "={{ $json.domain }}"
+          },
+          "matchingColumns": [
+            "what is your name"
+          ],
+          "schema": [
+            {
+              "id": "what is your name",
+              "displayName": "what is your name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "mobile number",
+              "displayName": "mobile number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "domain",
+              "displayName": "domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "3d91db9e-33bc-49d1-a9b9-b6d0f7b7acd3",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4W7P3Gb1kswzMmb2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "acknowledgement mail",
+        "message": "hello prakhar",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "fc87654e-6649-48f6-979d-ae123113647a",
+      "name": "Send a message",
+      "webhookId": "a223a1fd-51a8-4ce3-9036-adebed3d8e33",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CfvpEq2XGfGfZfPm",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "87073849-42ca-4352-87bc-1a2f434da0f5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0e3359fa5ef4eca3f0f770b6ad545fd87e3039a257c0b3c785974c101ff90a59"
+  },
+  "nodeGroups": [],
+  "id": "LeBSXl4HzXyrXFuM",
+  "tags": []
+}
